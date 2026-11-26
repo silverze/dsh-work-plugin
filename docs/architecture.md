@@ -59,10 +59,24 @@
 | OAuth 交互 | `ctx.authorization.registerFlow` | notice + prompt；凭据写入 `ctx.credentials` |
 | 凭据存储 | `ctx.credentials` | App Secret、user token、refresh token |
 | 技能 | 内置 skill provider：`ctx.skills.registerProvider` | `@dsh-work-plugin/skills` 注册 7 个技能；路径锚定 `import.meta.url`，不依赖 cwd |
+| 桌面悬浮球（macOS / Windows） | 原生进程 + loopback HTTP 控制端 | macOS `native/floating-ball.swift`（`swiftc -O` 编译缓存），Windows `native/floating-ball.ps1`（PowerShell + WPF，免编译）；host `FloatingServer` 监听 `127.0.0.1:0`、握手文件 0600；client 轮询 `work/floatingCommand` 后调 `uiWorkspace.startSession({ agentPreset, prompt })`。DSH 的 Remote 事件白名单不可扩展，故用命令队列而非跨端事件 |
 | 屏幕/飞书上下文 | 本地 OCR 感知 + 语义解析，AX 兜底 | `native/screen-ocr.swift`（CGWindowList + `screencapture -l` + Vision OCR）由宿主首次使用时用 `swiftc -O` 编译并缓存；`work_screen_text` 读任意窗口文本，`work_feishu_screen` 返回聚焦会话名/群单聊/可见消息（约 1s、几百 token）。飞书网页在 AX 树里几乎为空，深读需 26+ 层，故 `cua` + `work_feishu_focus` 仅作兜底；provider 的 `agentPreset: false` 由 profile patch 覆盖 |
 | 连接器 | `dsh-mcp-client` | 每台 MCP server 一行配置 |
 | 观测 | `dsh-otel` / `dsh-token-meter` | 任务、工具、飞书请求 span；token 用量 |
 | 客户端插件 | `dsh.client` + `exports["./client"]` | React 18；`dsh.client.inject` 声明壳依赖 |
+
+### 桌面悬浮球（macOS / Windows）
+
+目标：在任意应用里一抬手就能把 DSH 的对话呼到眼前。悬浮球是独立原生进程，不注入 DSH Kernel，也不依赖无法扩展的 Remote 事件白名单。交互分层设计：**左键 = 快速打开对话**（同时创建会话并把 DSH 调到前台），**右键 = 完整菜单**（打开对话 / 单独打开 DSH 主窗口 / 新建指定模式对话 / 截图提问 / 临时隐藏 / 隐藏直到重启 / 退出）。球可拖到屏幕边缘吸附隐藏。
+
+- **双平台 helper**：macOS 用 Swift `NSPanel`（`canJoinAllSpaces` + `.floating`），首次 `swiftc -O` 编译并缓存；Windows 用 `native/floating-ball.ps1`（PowerShell `-STA` + WPF 无边框透明置顶窗口），无需编译。两者共用同一握手文件与 HTTP 协议。host 每 3 秒检查宿主 PID，宿主异常退出时 helper 自行退出。
+- **设置联动**：默认开启；`WorkSettings.floating` 存于 `work` 域（缺省即开启）。**设置 → 工作设置 → 偏好 → 桌面悬浮球** 勾选后走 `work/settingsSet`，host 的 `FloatingServer.setEnabled()` 立即 spawn/kill helper，无须重启；控制端点保持存活以便随时恢复。原先显示为「飞书」的设置分区更名为「工作设置」，连接/偏好/工作数据三个 tab 不变。
+- **模式来源与诊断**：`GET /presets` 调 `ctx.agentPresets.list()` 并逐个 `resolve()`，按 id（`standard/default`、`work`、`creative/create`）再按显示名匹配成三个稳定菜单项。`work` 与 `creative` 由本 bundle 的 `presets/work.patch.yml`、`presets/creative.patch.yml` 注册；DSH 核心没有 standard preset，未匹配到的 standard 菜单项带 `default: true`，球点击时省略 `agentPreset`，走 DSH 默认组合（与官方「新建会话」按钮一致）。激活失败（`agent-preset/invalid`）的 preset 保留菜单槽位但携带 `broken` 原因，球将其禁用（tooltip 显示原因），避免点击后 `sessions.create` 静默失败。未匹配项的菜单名回退为中文（标准模式/工作模式/创造模式）。菜单点击 `POST /command`，只接受 roster 内的 preset。
+- **截图提问（带图）**：macOS 用 `screencapture -i -x` 交互式截图（Esc 取消），PNG 以 base64 随 `/command` 入队（body 上限 16 MiB）；client 收到后走 `sessions.create → retain → scope → conversation.input.for` 把 `File` 交给 conversation 的 `createDrafts` 注册为真实附件，`addAttachments` 挂到输入框，再 `openSession` 打开——图片以附件芯片出现在新会话草稿里，与手动拖拽一致。`conversation` 服务必须在命令到达时经 `ctx.get('conversation')` 惰性解析：boot 时一次性捕获会在 conversation 插件尚未启动时缓存 `undefined`，表现为每张截图都报 "conversation service unavailable"。Windows 截取全虚拟屏幕发图。preset 命令仍走 `uiWorkspace.startSession`（复用官方空白会话复用逻辑）。helper 里没有 OCR 栈。
+- **聚焦链路**：创建会话由 client 轮询完成，聚焦由原生 helper 并行完成：macOS `NSWorkspace.shared.open(URL("dsh://open"))`，Windows `Start-Process dsh://open`。DSH Desktop 的 `main.js` 把 `dsh://open` 交给 `focusPrimaryWindow()`（restore + show + focus），LaunchServices / ShellExecute 的激活也覆盖冷启动。DSH 没有暴露任何 focus IPC/HTTP/CLI，也没有 PiP 或原生独立对话窗（主进程 `setWindowOpenHandler` 一律 deny），因此 URL scheme 是不改 asar 的唯一可靠路径。
+- **命令消费**：`client/floating-navigation.ts` 前台每 500ms、后台每 1000ms 取一次 `work/floatingCommand`（**不能用 `document.visibilityState` 当门禁**：悬浮球的使用场景正是 DSH 在后台）；命令有 60 秒 TTL；收到后调 `uiWorkspace.startSession(undefined, { agentPreset, prompt })`，与内置「新建会话」同一路径。`work/floatingReport` 让 client 把启动/no uiWorkspace/轮询错误上报到 `/health.stats`，便于定位静默失败。
+- **容错**：helper 意外崩溃（非 0 退出且非主动信号）时 host 1.5 秒后自动重拉；正常退出或设置关闭不重拉。
+- **安全边界**：token 32 字节随机、`timingSafeEqual` 校验、body 上限 8KB（OCR 文本截断 20K 字符）、只监听 loopback；命令是一槽覆盖而非队列，连点只保留最后一次，避免重复开窗。
 
 ### 飞书上下文引用（工作模式）
 

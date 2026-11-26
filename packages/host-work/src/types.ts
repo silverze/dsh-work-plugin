@@ -149,4 +149,6 @@ export interface WorkSettings {
   notifyChatId?: string
   /** Chip appearance; absent means the DSH default. */
   presenceStyle?: PresenceStyle
+  /** Desktop floating ball; absent means enabled. */
+  floating?: boolean
 }

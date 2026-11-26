@@ -27,6 +27,7 @@ It is a plugin bundle, not a fork: when you turn it off, DeepSeek Harness is exa
 - **Work mode is a preset.** Pick it in the mode picker when starting a session and the session attaches to a tracked work task; other sessions, the default preset and your settings stay untouched.
 - **Deliverables outlive the chat.** Every output is copied into the task's artifact library — docx, pptx, xlsx, images — openable from the panel months later.
 - **Recurring work runs itself.** Attach a schedule (daily report, weekly summary) to a task and let the host trigger it.
+- **A desktop floating ball on macOS and Windows starts a new session in any of the three modes shown by DSH**, with screenshot-to-prompt, edge docking and a preference toggle.
 - **Feishu is a first-class surface.** 21 model-facing Feishu tools for docs, sheets, wiki, IM, drive, tasks, calendar and minutes, including full chat history by chat name, a read-only `feishu_api` escape hatch, dry-run previews for every write, and on macOS/Windows a composer chip that quotes the conversation currently on your screen.
 
 ## Install

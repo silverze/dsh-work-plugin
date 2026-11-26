@@ -6,6 +6,55 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **创造模式 preset.** The bundle now ships a `creative` agent preset
+  (`presets/creative.patch.yml`): a creative-partner persona over the general
+  toolset (files, web, skills, compaction), without work-mode machinery.
+  DSH core registers no standard preset, so the ball's unmatched 标准模式 item
+  is flagged `default` and starts a plain default-composition session (the
+  same thing DSH's own new-session button does) instead of failing an unknown
+  preset lookup. Unmatched menu names fall back to Chinese, so the menu no
+  longer mixes English preset ids.
+
+### Fixed
+
+- **截图附件.** Screenshot commands reported "conversation service
+  unavailable": the client captured `ctx.get('conversation')` once at boot,
+  before the conversation plugin started, and cached `undefined` forever. The
+  service is now resolved per command, when the composer stack is live.
+
+### Added
+
+- **Screenshot-to-attachment.** 截图提问 now behaves the way a screenshot should:
+  the crosshair appears first (Esc cancels), and the captured PNG lands in the
+  new session's composer as a real attachment chip, staged through the
+  conversation service's draft-attachment registry before the session opens.
+  Windows captures the full virtual screen. Commands that carry a preset now
+  keep the `uiWorkspace.startSession` path.
+- **Preset activation diagnostics.** `/presets` resolves every roster entry
+  through `agentPresets.resolve()` and reports the refusal reason; the ball
+  disables menu items whose preset DSH cannot activate instead of clicking into
+  a dead end.
+
+- **Fast-path ball interaction.** Left click now opens a conversation *and* brings DSH to the front via the registered `dsh://open` scheme; right click exposes the full menu including a separate "打开 DSH 主窗口" item. The ball auto-restarts after a crash.
+- **Desktop floating ball (macOS and Windows).** A small always-on-top ball
+  outside the DSH window opens a quick-action menu: **新对话**, the three agent
+  presets DSH currently reports (**标准 / 工作 / 创造**), **截图提问** via the
+  host's existing screen OCR, temporary hide (restored from a menu-bar capsule)
+  and hide-until-restart. Drag it to a screen edge to dock it half off-screen.
+  Presets come from the live roster, matched by id then display name, so a
+  renamed or missing preset never produces a dead button.
+- The ball is installed **on by default** and can be toggled at any time in
+  **设置 → 工作设置 → 偏好 → 桌面悬浮球** without restarting DSH. The DSH Work
+  settings section is now labelled **工作设置** instead of **飞书**; its three
+  tabs (连接 / 偏好 / 工作数据) are unchanged.
+- The ball talks to a loopback-only control server over a per-boot, 0600 token;
+  the web client drains a one-slot command queue through `work/floatingCommand`.
+  No open port is exposed beyond `127.0.0.1`, no DSH kernel capability is
+  required, and unloading the bundle stops the process and removes the
+  handshake. `config.floating: false` on the host row disables it entirely.
+
 ## [0.4.0] - 2026-11-23
 
 ### Added

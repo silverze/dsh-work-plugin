@@ -53,7 +53,9 @@ DSH_HOME=/tmp/probe dsh plugin --profile probe add ./packages/bundle
 
 # 3. Boot it and confirm the plugins actually activate
 DSH_HOME=/tmp/probe dsh --profile probe --no-open --port 3199
-#    - the mode picker lists 工作模式 and a new session with it gets a work task
+#    - the mode picker lists 工作模式 and 创造模式, and a new session with each
+#      preset gets the right persona (标准模式 falls back to the default
+#      composition when DSH ships no standard preset)
 #    - the Feishu chip appears above the composer once the screen reader is on
 #    - Settings has a "Feishu" section
 #    - the session menu has a work-task entry

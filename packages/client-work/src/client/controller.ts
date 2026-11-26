@@ -137,6 +137,7 @@ export class WorkbenchController {
     defaultModel?: string
     notifyChatId?: string
     presenceStyle?: PresenceStyle
+    floating?: boolean
   }> {
     return callRemote(this.ctx, 'work/settingsGet', {})
   }
@@ -145,10 +146,12 @@ export class WorkbenchController {
     defaultModel?: string
     notifyChatId?: string
     presenceStyle?: PresenceStyle
+    floating?: boolean
   }): Promise<{
     defaultModel?: string
     notifyChatId?: string
     presenceStyle?: PresenceStyle
+    floating?: boolean
   }> {
     return callRemote(this.ctx, 'work/settingsSet', patch)
   }

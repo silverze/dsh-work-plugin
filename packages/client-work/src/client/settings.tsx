@@ -299,6 +299,8 @@ export function WorkGeneralSettings({
   const [notifyChatId, setNotifyChatId] = React.useState('')
   const [chipStyle, setChipStyle] = React.useState<PresenceStyle>('dsh')
   const [styleBusy, setStyleBusy] = React.useState<PresenceStyle | null>(null)
+  const [floating, setFloating] = React.useState(true)
+  const [floatingBusy, setFloatingBusy] = React.useState(false)
   const [busy, setBusy] = React.useState(false)
   const [notice, setNotice] = React.useState<string | null>(null)
   const [error, setError] = React.useState<string | null>(null)
@@ -310,6 +312,7 @@ export function WorkGeneralSettings({
         setDefaultModel(settings.defaultModel ?? '')
         setNotifyChatId(settings.notifyChatId ?? '')
         setChipStyle(presenceStyle(settings.presenceStyle))
+        setFloating(settings.floating !== false)
       } catch (cause) {
         setError(cause instanceof Error ? cause.message : String(cause))
       }
@@ -351,14 +354,48 @@ export function WorkGeneralSettings({
     }
   }
 
+  async function toggleFloating(enabled: boolean): Promise<void> {
+    const previous = floating
+    setFloating(enabled)
+    setFloatingBusy(true)
+    setError(null)
+    setNotice(null)
+    try {
+      await workbench.setSettings({ floating: enabled })
+      setNotice(enabled ? '桌面悬浮球已开启' : '桌面悬浮球已关闭')
+    } catch (cause) {
+      setFloating(previous)
+      setError(cause instanceof Error ? cause.message : String(cause))
+    } finally {
+      setFloatingBusy(false)
+    }
+  }
+
   return (
     <form onSubmit={save} style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 20, maxWidth: 680 }}>
       <div>
         <h2 style={{ margin: 0, fontSize: 18 }}>工作台</h2>
         <p style={{ margin: '6px 0 0', fontSize: 13, opacity: 0.7, lineHeight: 1.6 }}>
-          新任务的默认模型与定时通知目标；留空表示使用 DSH 默认值。
+          桌面悬浮球、新任务的默认模型与定时通知目标；留空表示使用 DSH 默认值。
         </p>
       </div>
+
+      <fieldset style={{ border: 'none', padding: 0, margin: 0, display: 'grid', gap: 6 }}>
+        <legend style={{ fontSize: 13, padding: 0 }}>桌面悬浮球</legend>
+        <p style={{ margin: 0, fontSize: 12, opacity: 0.7, lineHeight: 1.6 }}>
+          macOS / Windows 桌面置顶小球：一键新建对话、进入标准/工作/创造模式，支持截图提问。
+          安装后默认开启，关闭后不会再显示，随时可重新开启（无需重启）。
+        </p>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, cursor: 'pointer' }}>
+          <input
+            type="checkbox"
+            checked={floating}
+            disabled={floatingBusy}
+            onChange={(event) => void toggleFloating(event.target.checked)}
+          />
+          {floatingBusy ? '正在应用…' : floating ? '已开启' : '已关闭'}
+        </label>
+      </fieldset>
 
       <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
         默认模型

@@ -27,6 +27,7 @@ const workSettingsSchema = z
   .object({
     defaultModel: z.string().optional(),
     notifyChatId: z.string().optional(),
+    floating: z.boolean().optional(),
   }) satisfies z.ZodType<import('./types.js').WorkSettings>
 
 const workTaskSchema: z.ZodType<WorkTask> = z

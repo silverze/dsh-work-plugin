@@ -53,8 +53,10 @@ pnpm publish:dry      # pack + inspect before a release
   `exec.arguments.dryRun === true` and skips approval, so a write tool without a working dryRun
   branch can run unapproved.
 - User-visible strings live in `packages/bundle/locale/en.json` and `zh.json` — keep both in sync.
-- A mode/preset change means `packages/bundle/presets/work.patch.yml`, the `docs/compat.md`
-  checklist, and a CHANGELOG entry; a preset is user data, not an implementation detail.
+- A mode/preset change means `packages/bundle/presets/*.patch.yml` (work,
+  creative; standard is the default composition, not a preset), the
+  `docs/compat.md` checklist, and a CHANGELOG entry; a preset is user data,
+  not an implementation detail.
 
 ## Tests
 

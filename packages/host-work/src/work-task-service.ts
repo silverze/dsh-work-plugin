@@ -111,6 +111,7 @@ export class WorkTaskService implements WorkTaskApi {
       if (PRESENCE_STYLES.includes(patch.presenceStyle)) next.presenceStyle = patch.presenceStyle
       else delete next.presenceStyle
     }
+    if (patch.floating !== undefined) next.floating = patch.floating
     await this.domain.global.set(next)
     return next
   }

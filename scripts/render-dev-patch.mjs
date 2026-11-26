@@ -29,6 +29,7 @@ const skillsPlugin = join(root, 'packages', 'skills-work', 'index.js')
 const workSkillsRow = `    - id: work-skills\n      name: '${skillsPlugin.replaceAll("'", "''")}'\n`
 const target = join(root, 'profiles', 'work', 'dev.patch.yml')
 const preset = readFileSync(join(root, 'packages', 'bundle', 'presets', 'work.patch.yml'), 'utf8')
+const creativePreset = readFileSync(join(root, 'packages', 'bundle', 'presets', 'creative.patch.yml'), 'utf8')
 const presetWithSmoke = preset.replace(
   "          - id: tool-skill\n            name: '@deepseek-ai/dsh-tool-skill'",
   "          - id: tool-skill\n            name: '@deepseek-ai/dsh-tool-skill'\n          - id: acme-smoke-preset-skills\n            name: '" + smokePresetSkills.replaceAll("'", "''") + "'",
@@ -53,7 +54,9 @@ ${officeRow}${workSkillsRow}    - id: dsh-work-feishu
     - id: acme-smoke-remote
       name: '${smokeRemote.replaceAll("'", "''")}'
 
-${presetWithSmoke}`
+${presetWithSmoke}
+
+${creativePreset}`
 
 mkdirSync(dirname(target), { recursive: true })
 writeFileSync(target, yaml, 'utf8')

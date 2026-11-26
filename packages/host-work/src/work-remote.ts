@@ -10,6 +10,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 
 import type { FeishuPresenceService } from './feishu-presence.js'
+import type { FloatingServer } from './floating-server.js'
 import type { WorkTaskService } from './work-task-service.js'
 
 /**
@@ -26,8 +27,33 @@ export class WorkRemoteService extends TypertRemoteService {
     ctx: Context,
     private readonly service: WorkTaskService,
     private readonly presence?: FeishuPresenceService,
+    private readonly floating?: FloatingServer,
   ) {
     super(ctx, 'workRemote', { namespace: 'work' })
+  }
+
+  async floatingStatus(request: Record<string, never>) {
+    void request
+    return {
+      enabled: this.floating?.isEnabled() === true,
+      running: this.floating?.running === true,
+      available: this.floating?.available === true,
+    }
+  }
+
+  async floatingPresets(request: Record<string, never>) {
+    void request
+    return { presets: this.floating ? await this.floating.presets() : [] }
+  }
+
+  async floatingCommand(request: Record<string, never>) {
+    void request
+    return { command: this.floating?.takeCommand() }
+  }
+
+  async floatingReport(request: { error?: string }) {
+    this.floating?.report(request.error)
+    return { ok: true }
   }
 
   async capabilities(request: Record<string, never>) {
@@ -62,8 +88,11 @@ export class WorkRemoteService extends TypertRemoteService {
     defaultModel?: string
     notifyChatId?: string
     presenceStyle?: 'dsh' | 'codex' | 'claude'
+    floating?: boolean
   }) {
-    return this.service.updateSettings(request)
+    const saved = await this.service.updateSettings(request)
+    if (request.floating !== undefined) await this.floating?.setEnabled(request.floating)
+    return saved
   }
 
   async attachSession(request: { sessionId: string; origin?: 'preset' | 'manual' }) {
@@ -184,6 +213,10 @@ export const WORK_REMOTE_METHODS = [
   'schedule',
   'capabilities',
   'presenceCapture',
+  'floatingStatus',
+  'floatingPresets',
+  'floatingCommand',
+  'floatingReport',
 ] as const
 
 Object.defineProperty(WorkRemoteService.prototype, '@deepseek-ai/dsh-typert-protocol/remote-methods', {

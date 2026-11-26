@@ -15,6 +15,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const files = [
   'packages/bundle/cordis.patch.yml',
   'packages/bundle/presets/work.patch.yml',
+  'packages/bundle/presets/creative.patch.yml',
   'pnpm-workspace.yaml',
 ]
 

@@ -14,6 +14,8 @@ export interface Config {
   remote?: boolean
   /** Screen-presence tools and the composer chip, macOS only (default true). */
   presence?: boolean
+  /** macOS desktop floating ball and its loopback control server (default true). */
+  floating?: boolean
 }
 
 export const DEFAULT_CONFIG: Required<Pick<Config, 'maxVersionsPerArtifact'>> = {

@@ -14,6 +14,7 @@ import type { ArtifactLibrary } from './artifact-library.js'
 import type { Config } from './config.js'
 import { workDomain } from './domain.js'
 import { isFeishuForeground } from './feishu-capture.js'
+import { FloatingServer } from './floating-server.js'
 import { FeishuPresenceService } from './feishu-presence.js'
 import { registerPresenceTools } from './presence-tools.js'
 import { ensureOcrBinary } from './screen-ocr.js'
@@ -56,7 +57,35 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
     config.presence === false || !screenReading
       ? undefined
       : new FeishuPresenceService({ isForeground: isFeishuForeground })
-  if (config.remote !== false) new WorkRemoteService(ctx, service, presence)
+  // The desktop ball is opt-out via Work settings; absence means enabled.
+  // A missing Swift compiler must not disable the rest of Work, so a failed
+  // boot is logged and the preference remains stored for a later retry.
+  let floating: FloatingServer | undefined
+  const canFloat =
+    config.floating !== false &&
+    config.remote !== false &&
+    (process.platform === 'darwin' || process.platform === 'win32')
+  if (canFloat) {
+    const readScreen = async (): Promise<string> => {
+      const { captureApp, screenTextLines } = await import('./screen-ocr.js')
+      const { frontmostPid } = await import('./presence.js')
+      const pid = await frontmostPid()
+      if (pid === undefined) return ''
+      const capture = await captureApp(pid)
+      return screenTextLines(capture).join('\n')
+    }
+    const candidate = new FloatingServer(ctx, readScreen)
+    try {
+      await candidate.start(service.settings().floating !== false)
+      floating = candidate
+      ctx.effect(() => () => candidate.dispose())
+    } catch (error) {
+      candidate.dispose()
+      ctx.logger.warn(`floating ball unavailable: ${error instanceof Error ? error.message : String(error)}`)
+    }
+  }
+
+  if (config.remote !== false) new WorkRemoteService(ctx, service, presence, floating)
   registerWorkTools(ctx, service)
   if (presence) {
     // Compile the Swift helper during boot rather than on the chip's first
@@ -147,6 +176,16 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
 
 export type { Config } from './config.js'
 export { captureFeishuFocus, isFeishuForeground } from './feishu-capture.js'
+export {
+  FloatingServer,
+  ensureFloatingBinary,
+  floatingBinaryPath,
+  floatingCacheDir,
+  floatingHandshakePath,
+  floatingSourcePath,
+  matchFloatingPresets,
+} from './floating-server.js'
+export type { FloatingCommand, FloatingPreset } from './floating-server.js'
 export type { FeishuCaptureOptions, FeishuChatKind, FeishuFocusSnapshot } from './feishu-capture.js'
 export { FeishuPresenceService } from './feishu-presence.js'
 export type {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 
 import { apply } from '../../packages/client-work/lib/client.node.mjs'
 
-test('client plugin registers native session work surfaces and one Feishu settings section', () => {
+test('client plugin registers native session work surfaces and one Work settings section', () => {
   const registrations = []
   const rightTabs = []
   const commands = []
@@ -68,7 +68,7 @@ test('client plugin registers native session work surfaces and one Feishu settin
 
   const sections = registrations.filter((entry) => entry.name === 'settings.section')
   assert.deepEqual(sections.map((entry) => entry.id), ['feishu'])
-  assert.equal(sections[0].label, '飞书')
+  assert.equal(sections[0].label, '工作设置')
 
   assert.equal(rightTabs.length, 1)
   assert.equal(rightTabs[0].kind, 'work')

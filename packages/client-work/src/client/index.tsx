@@ -8,7 +8,7 @@
  *   attaches its task automatically, so the native mode picker and header label
  *   are the only work-mode controls,
  * - a status badge and per-session menu for WorkTasks,
- * - one Feishu settings section with connection/preferences/data tabs.
+ * - one Work settings section with connection/preferences/data tabs, including the desktop ball toggle.
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
@@ -19,6 +19,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 
 import { ComposerContextRow } from './composer-context-row.js'
 import { WorkbenchController } from './controller.js'
+import { startFloatingNavigation } from './floating-navigation.js'
 import { parseFeishuLink } from './feishu-link.js'
 import { WORK_PARTNERS, composeTaskGoal } from './partners.js'
 import { FeishuSettingsShell } from './settings.js'
@@ -31,6 +32,7 @@ import {
 
 export { ComposerContextRow } from './composer-context-row.js'
 export { WorkbenchController } from './controller.js'
+export { startFloatingNavigation } from './floating-navigation.js'
 export type { WorkCapabilities } from './controller.js'
 export { WORK_PARTNERS, composeTaskGoal } from './partners.js'
 export { FeishuContextChip } from './feishu-context.js'
@@ -74,6 +76,7 @@ export function apply(ctx: ClientContext): void {
   }
 
   ctx.effect(() => controller.startIndexPolling())
+  ctx.effect(() => startFloatingNavigation(ctx, notify))
 
   // Context row above the composer card: the Feishu conversation being followed.
   ctx.slots.inject('conversation.input.dock', () =>
@@ -148,14 +151,14 @@ export function apply(ctx: ClientContext): void {
     )
   }
 
-  // One Feishu settings section with tabs.
+  // One Work settings section with connection/preferences/data tabs.
   ctx.slots.inject('settings.section', () =>
     ctx.slots.register(
       {
         name: 'settings.section',
         id: 'feishu',
         order: 20,
-        label: '飞书',
+        label: '工作设置',
         inject: () => ({ workbench: controller }),
       },
       FeishuSettingsShell,

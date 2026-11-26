@@ -51,7 +51,8 @@
     "bundle": {
       "patch": [
         "./cordis.patch.yml",
-        "./presets/work.patch.yml"
+        "./presets/work.patch.yml",
+        "./presets/creative.patch.yml"
       ]
     }
   },
