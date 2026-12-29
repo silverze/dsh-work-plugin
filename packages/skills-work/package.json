@@ -1,6 +1,6 @@
 {
   "name": "@dsh-work-plugin/skills",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Bundled work skills provider for DSH Work: research, weekly report, meeting minutes, data analysis, presentation deck, and document polish.",
   "license": "MIT",
   "author": "silverze",
@@ -39,7 +39,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22",
-    "dsh": ">=0.2.2-rc.2 <0.3.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   }
 }

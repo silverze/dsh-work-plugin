@@ -5,7 +5,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
 
 import type { FeishuHttpClient } from './feishu-client.js'
 import { shareArtifact } from './share-core.js'
@@ -14,8 +14,14 @@ function text(value: string): ContentBlock {
   return { type: 'text', text: value }
 }
 
-export function registerFeishuShareTool(ctx: Context, client: FeishuHttpClient): void {
-  ctx.tools.register(
+export function registerFeishuShareTool(ctx: Context, client: FeishuHttpClient): string[] {
+  const names: string[] = []
+  const register = (tool: ToolDefinition): void => {
+    names.push(tool.name)
+    ctx.tools.register(tool)
+  }
+
+  register(
     defineTool({
       name: 'feishu_share_artifact',
       description:
@@ -83,4 +89,5 @@ export function registerFeishuShareTool(ctx: Context, client: FeishuHttpClient):
       },
     }),
   )
+  return names
 }

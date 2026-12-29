@@ -1,6 +1,6 @@
 {
   "name": "@dsh-work-plugin/host",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "DSH Work host services: work tasks, artifact library, schedule binding, and notifications.",
   "license": "MIT",
   "author": "silverze",
@@ -45,35 +45,35 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22",
-    "dsh": ">=0.2.2-rc.2 <0.3.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-api-session-controller": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-schedule": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-session": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-storage-domain": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0"
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-api-session-controller": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-schedule": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-session": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-storage-domain": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0"
   },
   "dependencies": {
     "zod": "4.6.6",
     "tar": "^7.5.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-api-session-controller": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-schedule": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-session": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-storage-domain": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.2"
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-api-session-controller": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-schedule": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-session": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-storage-domain": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1"
   }
 }

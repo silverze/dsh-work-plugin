@@ -1,8 +1,8 @@
 # Agent preset creative: one `@deepseek-ai/dsh-agent-preset` declaration.
-# DSH core ships no standard/creative presets — only this bundle's `work`
-# preset exists by default. Creative keeps the general toolset (files, web,
-# skills, compaction) but swaps the persona for creative work and drops the
-# work-mode machinery (planning, goals, artifacts, schedules, Feishu tools).
+# DSH core ships standard/chat/cordis/minimal/ptc; this bundle adds work and
+# creative. Creative keeps the general toolset (files, web, skills, compaction)
+# but swaps the persona for creative work and drops the work-mode machinery
+# (planning, goals, artifacts, schedules, Feishu tools).
 - insert:
     - id: preset-creative
       name: '@deepseek-ai/dsh-agent-preset'

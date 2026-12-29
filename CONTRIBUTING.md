@@ -4,9 +4,9 @@ Thanks for taking the time to contribute. This repository is a pnpm monorepo wit
 
 ## Requirements
 
-- Node.js >= 24
+- Node.js `^24.22.3 || >=26.13.1` (same window as DSH 0.4)
 - pnpm 11.28.5 (`corepack enable` picks the pinned version)
-- DeepSeek Harness >= 0.2.2-rc.2 for manual testing
+- DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` for manual testing
 - macOS only for the screen/Feishu awareness parts; the rest builds and tests on Linux
 
 ## Setup

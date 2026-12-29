@@ -17,7 +17,7 @@ Installing the bundle also installs its four parts:
 | `@dsh-work-plugin/feishu` | Feishu OAuth and 15 Feishu tools |
 | `@dsh-work-plugin/skills` | seven bundled work skills |
 
-Requires DeepSeek Harness `>= 0.2.2-rc.2 < 0.3.0`. Restart the app after installing.
+Requires DeepSeek Harness `>= 0.4.0-rc.1 < 0.5.0-0`. Restart the app after installing.
 The workbench and chip read the screen on macOS 13+ and Windows 10+; the rest also
 runs on Linux.
 

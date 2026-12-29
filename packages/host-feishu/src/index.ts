@@ -56,10 +56,12 @@ export function apply(ctx: Context, config: Config = {}): void {
 
   new FeishuRemoteService(ctx, auth, client)
 
-  registerFeishuTools(ctx, client)
-  registerFeishuShareTool(ctx, client)
+  const toolNames = [
+    ...registerFeishuTools(ctx, client),
+    ...registerFeishuShareTool(ctx, client),
+    ...registerFeishuAuthTools(ctx, auth),
+  ]
   registerFeishuWorkNotifier(ctx, client, config.notifyChatId ?? process.env.FEISHU_NOTIFY_CHAT_ID)
-  registerFeishuAuthTools(ctx, auth)
   registerFeishuWriteApproval(ctx)
 
   // Opt-in boot marker for local smoke tests; never set in normal runs.
@@ -67,7 +69,7 @@ export function apply(ctx: Context, config: Config = {}): void {
   if (marker) {
     writeFileSync(
       marker,
-      ctx.tools.definitions().map((definition) => definition.name).sort().join('\n') + '\n',
+      [...toolNames].sort().join('\n') + '\n',
       'utf8',
     )
   }

@@ -11,8 +11,8 @@
 [![npm](https://img.shields.io/npm/v/@dsh-work-plugin/bundle?color=cb3837&label=npm)](https://www.npmjs.com/package/@dsh-work-plugin/bundle)
 [![CI](https://github.com/silverze/dsh-work-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/silverze/dsh-work-plugin/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](https://nodejs.org)
-[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.2.2--rc.2-4f46e5.svg)](https://github.com/deepseek-ai)
+[![node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933.svg)](https://nodejs.org)
+[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.4.0--rc.1-4f46e5.svg)](https://github.com/deepseek-ai)
 
 <img src="assets/screenshot-1.png" alt="工作模式：右侧工作台中跟踪当前任务" width="880">
 
@@ -62,8 +62,8 @@ CLI 只会链接这一个目录，bundle 依赖的 host、client、飞书、技�
 
 | 条件 | 说明 |
 | --- | --- |
-| DeepSeek Harness `>= 0.2.2-rc.2` | bundle 的 `engines.dsh` 会校验 |
-| Node.js `>= 24` | 仅从源码构建时需要 |
+| DeepSeek Harness `>= 0.4.0-rc.1 < 0.5.0-0` | bundle 的 `engines.dsh` 会校验 |
+| Node.js `^24.22.3 \|\| >=26.13.1` | 仅从源码构建时需要 |
 | macOS 13+ | 飞书会话 chip 与屏幕文本工具需要 |
 | Xcode 命令行工具 | 首次读屏用 `swiftc` 编译，约 25 秒，之后走缓存 |
 | 屏幕录制权限 | 首次读屏时 macOS 会弹一次授权 |
@@ -159,7 +159,7 @@ packages/skills-work   七个内置技能
 | chip 显示 `飞书未检测到` | 把飞书切到同一桌面/Space 的前台，窗口必须在屏幕上 |
 | chip 提示缺少权限 | 系统设置 → 隐私与安全性 → 屏幕录制 → 勾选 DeepSeek Harness |
 | 首次读屏约 25 秒 | `swiftc` 正在编译 helper，之后约 1.2 秒 |
-| 安装报 `ERESOLVE` | 使用 DSH `>= 0.2.2-rc.2 < 0.3.0`，peer 范围已包含预发布线 |
+| 安装报 `ERESOLVE` | 使用 DSH `>= 0.4.0-rc.1 < 0.5.0-0`，peer 范围已包含 0.4.0/0.4.1 预发布线 |
 | 飞书工具提示未连接 | 先执行 `feishu_auth_start` 走完浏览器授权 |
 
 ## 开发

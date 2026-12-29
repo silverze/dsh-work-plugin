@@ -6,7 +6,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
 
 import type { WorkTask } from './types.js'
 import type { WorkTaskService } from './work-task-service.js'
@@ -89,8 +89,14 @@ function detail(task: WorkTask) {
   }
 }
 
-export function registerWorkTools(ctx: Context, service: WorkTaskService): void {
-  ctx.tools.register(
+export function registerWorkTools(ctx: Context, service: WorkTaskService): string[] {
+  const names: string[] = []
+  const register = (tool: ToolDefinition): void => {
+    names.push(tool.name)
+    ctx.tools.register(tool)
+  }
+
+  register(
     defineTool({
       name: 'work_task_create',
       description:
@@ -128,7 +134,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_task_list',
       description: 'List DSH Work tasks, newest first. Filter by a text query or status.',
@@ -163,7 +169,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_task_get',
       description: 'Read one DSH Work task by id, including its goal, status, and output ids.',
@@ -187,7 +193,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_task_prompt',
       description:
@@ -209,7 +215,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_task_cancel',
       description: 'Cancel the active run of a DSH Work task. Pending inbox work is retained by the session.',
@@ -228,7 +234,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
   )
 
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_artifact_list',
       description: 'List deliverables indexed for work tasks, newest first. Use this after a task runs to discover docx/pptx/xlsx outputs.',
@@ -257,7 +263,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_artifact_scan',
       description: 'Scan a task artifact directory and index new or changed files. Call after writing deliverables.',
@@ -284,7 +290,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_artifact_get',
       description: 'Read one indexed artifact record by id, including size, hash, version and preview status.',
@@ -333,7 +339,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
   )
 
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_task_schedule',
       description:
@@ -377,7 +383,7 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_ping',
       description: 'Health check for the DSH Work host services. Returns the task count and version.',
@@ -402,4 +408,5 @@ export function registerWorkTools(ctx: Context, service: WorkTaskService): void 
       },
     }),
   )
+  return names
 }

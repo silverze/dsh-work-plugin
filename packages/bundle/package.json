@@ -1,6 +1,6 @@
 {
   "name": "@dsh-work-plugin/bundle",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "DSH Work bundle: composes the work profile with task services, Feishu tools, the workbench client panel, and bundled work skills.",
   "license": "MIT",
   "author": "silverze",
@@ -44,8 +44,8 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22",
-    "dsh": ">=0.2.2-rc.2 <0.3.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "dsh": {
     "bundle": {
@@ -57,7 +57,7 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0"
+    "@deepseek-ai/cordis": "~4.3.0"
   },
   "dependencies": {
     "@dsh-work-plugin/client": "workspace:^",

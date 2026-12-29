@@ -1,6 +1,6 @@
 {
   "name": "@dsh-work-plugin/feishu",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Feishu (Lark) OAuth, OpenAPI client, and model-facing tools for DSH Work.",
   "license": "MIT",
   "author": "silverze",
@@ -48,27 +48,27 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22",
-    "dsh": ">=0.2.2-rc.2 <0.3.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-credentials": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-user-approval": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0"
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-credentials": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-user-approval": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-credentials": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-user-approval": "0.2.2-rc.2"
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-credentials": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-user-approval": "0.4.0-rc.1"
   }
 }

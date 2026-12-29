@@ -109,7 +109,7 @@ for (const file of PUBLISHABLE) {
     if (name.startsWith('@deepseek-ai/')) problems.push(`${file}: 宿主包 ${name} 必须在 peerDependencies`)
   }
   for (const [name, range] of Object.entries(pkg.peerDependencies ?? {})) {
-    if (name.startsWith('@deepseek-ai/') && name !== '@deepseek-ai/cordis' && !range.includes('<0.2.3-0')) {
+    if (name.startsWith('@deepseek-ai/') && name !== '@deepseek-ai/cordis' && !range.includes('<0.4.1-0')) {
       problems.push(`${file}: peer ${name} 必须显式包含预发布分支（当前 ${range}）`)
     }
   }

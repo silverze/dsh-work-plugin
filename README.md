@@ -11,8 +11,8 @@
 [![npm](https://img.shields.io/npm/v/@dsh-work-plugin/bundle?color=cb3837&label=npm)](https://www.npmjs.com/package/@dsh-work-plugin/bundle)
 [![CI](https://github.com/silverze/dsh-work-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/silverze/dsh-work-plugin/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](https://nodejs.org)
-[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.2.2--rc.2-4f46e5.svg)](https://github.com/deepseek-ai)
+[![node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933.svg)](https://nodejs.org)
+[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.4.0--rc.1-4f46e5.svg)](https://github.com/deepseek-ai)
 
 <img src="assets/screenshot-1.png" alt="Work mode: a tracked task in the right-side workbench" width="880">
 
@@ -64,8 +64,8 @@ packages the bundle depends on are never installed.
 
 | Requirement | Notes |
 | --- | --- |
-| DeepSeek Harness `>= 0.2.2-rc.2` | `engines.dsh` of the bundle enforces this |
-| Node.js `>= 24` | only needed to build from source |
+| DeepSeek Harness `>= 0.4.0-rc.1 < 0.5.0-0` | `engines.dsh` of the bundle enforces this |
+| Node.js `^24.22.3 \|\| >=26.13.1` | only needed to build from source |
 | macOS 13+ | required for the Feishu conversation chip and screen text tools |
 | Xcode Command Line Tools | the screen helper is compiled with `swiftc` on first use (~25 s, then cached) |
 | Screen Recording permission | macOS asks once when the chip first reads Feishu |
@@ -162,7 +162,7 @@ Troubleshooting:
 | Chip says `飞书未检测到` | Bring Feishu to the front on the same desktop/Space; the window must be on screen |
 | Chip says permission missing | System Settings → Privacy & Security → Screen Recording → enable DeepSeek Harness |
 | First read takes ~25 s | `swiftc` is compiling the helper; later reads are ~1.2 s |
-| `ERESOLVE` on install | Use DSH `>= 0.2.2-rc.2 < 0.3.0`; peer ranges include the pre-release line |
+| `ERESOLVE` on install | Use DSH `>= 0.4.0-rc.1 < 0.5.0-0`; peer ranges include the 0.4.0/0.4.1 pre-release lines |
 | Feishu tools say not connected | Run `feishu_auth_start` and finish the browser flow |
 
 ## Development

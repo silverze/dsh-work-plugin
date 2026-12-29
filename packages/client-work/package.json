@@ -1,6 +1,6 @@
 {
   "name": "@dsh-work-plugin/client",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "DSH Work client plugins: workbench panel, artifact library, and Feishu settings for the web UI.",
   "license": "MIT",
   "author": "silverze",
@@ -40,8 +40,8 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22",
-    "dsh": ">=0.2.2-rc.2 <0.3.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "scripts": {
     "build": "tsdown && tsdown --config tsdown.client.config.ts && node ./wrap-client.mjs && tsdown --config tsdown.client-node.config.ts",
@@ -66,37 +66,37 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-api-remotes": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-api-session-controller": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-connection": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-commands": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-conversation": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-layout": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-renderer": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-sidebar": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-workspace": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-0 <0.3.0",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0"
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-api-remotes": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-api-session-controller": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-connection": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-commands": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-conversation": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-layout": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-renderer": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-sidebar": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-workspace": ">=0.4.0-rc.1 <0.4.1-0 || >=0.4.1-0 <0.5.0-0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-api-remotes": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-api-session-controller": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-commands": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-layout": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-client-ui-workspace": "0.2.2-rc.2"
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-api-remotes": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-api-session-controller": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-commands": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-layout": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-workspace": "0.4.0-rc.1"
   }
 }

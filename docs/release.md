@@ -14,8 +14,8 @@ Five packages ship together at the same version:
 
 - All five packages share one version. Bump them together; the bundle depends on the
   others with `workspace:^`, which pnpm rewrites to `^<version>` on publish.
-- `engines.dsh` on the bundle is `>=0.2.2-rc.2 <0.3.0`. Peer ranges on
-  `@deepseek-ai/*` also include the pre-release line — see [compat.md](compat.md).
+- `engines.dsh` on the bundle is `>=0.4.0-rc.1 <0.5.0-0`. Peer ranges on
+  `@deepseek-ai/*` include the 0.4.0/0.4.1 pre-release lines — see [compat.md](compat.md).
 - Release candidates use `0.1.0-rc.N`; publish `0.1.0` once the profile smoke test passes.
 
 ## Pre-flight

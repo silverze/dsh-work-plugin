@@ -12,7 +12,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 /**
- * Matches `BUNDLED_SKILL_RANK` from @deepseek-ai/dsh-skill (0.2.2-rc.2).
+ * Matches `BUNDLED_SKILL_RANK` from @deepseek-ai/dsh-skill (0.4.0-rc.1).
  * Kept local so this plugin stays dependency-free at runtime; revisit when
  * the DSH skill rank contract changes.
  */

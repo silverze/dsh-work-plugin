@@ -2,7 +2,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
 
 import type { FeishuAuthService } from './auth.js'
 import { grantedScopes, missingScopes } from './scopes.js'
@@ -50,8 +50,14 @@ function describeGaps(gaps: Array<{ tool?: string; scopes?: string[] } | undefin
   return `\nThe grant is missing scopes for these tools (add them to the app and re-authorize):\n${lines.join('\n')}`
 }
 
-export function registerFeishuAuthTools(ctx: Context, auth: FeishuAuthService): void {
-  ctx.tools.register(
+export function registerFeishuAuthTools(ctx: Context, auth: FeishuAuthService): string[] {
+  const names: string[] = []
+  const register = (tool: ToolDefinition): void => {
+    names.push(tool.name)
+    ctx.tools.register(tool)
+  }
+
+  register(
     defineTool({
       name: 'feishu_auth_start',
       description:
@@ -77,7 +83,7 @@ export function registerFeishuAuthTools(ctx: Context, auth: FeishuAuthService): 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_auth_status',
       description:
@@ -124,7 +130,7 @@ export function registerFeishuAuthTools(ctx: Context, auth: FeishuAuthService): 
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_auth_disconnect',
       description: 'Delete the stored Feishu user token. Ask the user before disconnecting.',
@@ -143,4 +149,5 @@ export function registerFeishuAuthTools(ctx: Context, auth: FeishuAuthService): 
       },
     }),
   )
+  return names
 }

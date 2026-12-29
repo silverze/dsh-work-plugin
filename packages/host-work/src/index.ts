@@ -86,12 +86,12 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
   }
 
   if (config.remote !== false) new WorkRemoteService(ctx, service, presence, floating)
-  registerWorkTools(ctx, service)
+  const toolNames = registerWorkTools(ctx, service)
   if (presence) {
     // Compile the Swift helper during boot rather than on the chip's first
     // read: a cold build takes 20-30 seconds and would look like a hang.
     void ensureOcrBinary().catch(() => undefined)
-    registerPresenceTools(ctx)
+    toolNames.push(...registerPresenceTools(ctx))
     // Follow Feishu from the host: the chip's own polling stops as soon as its
     // window is hidden behind Feishu, which is exactly when following matters.
     ctx.effect(() => presence.startWatching())
@@ -164,9 +164,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
   // Opt-in boot marker for local smoke tests; never set in normal runs.
   const marker = process.env.DSH_WORK_HOST_MARKER
   if (marker) {
-    const names = ctx.tools
-      .definitions()
-      .map((definition) => definition.name)
+    const names = toolNames
       .filter((name) => name.startsWith('work_'))
       .sort()
       .join(',')

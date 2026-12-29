@@ -26,14 +26,15 @@ schedule after the conversation ends, and can hand results to Feishu.
   the DSH window starts a new session in 标准 / 工作 / 创造 mode, stages the
   interactive screenshot (截图提问) as a real composer attachment, docks to a screen edge, and can be hidden
   temporarily or until restart. 工作 and 创造 are native presets registered by
-  this bundle; 标准 starts the default composition. On by default; turn it off
+  this bundle; 标准 uses DSH's built-in standard preset (falling back to the
+  default composition when the host has none). On by default; turn it off
   in 设置 → 工作设置 → 偏好.
 - **Seven skills.** Research, weekly report, meeting minutes, data analysis, deck,
   document polish and screen awareness.
 
 ## Requirements
 
-- DeepSeek Harness `>= 0.2.2-rc.2 < 0.3.0`
+- DeepSeek Harness `>= 0.4.0-rc.1 < 0.5.0-0`
 - macOS 13+ (Screen Recording permission, Xcode Command Line Tools for the first
   compile) or Windows 10+ (no permission prompt, OCR fallback) for screen reading;
   Linux supports everything else

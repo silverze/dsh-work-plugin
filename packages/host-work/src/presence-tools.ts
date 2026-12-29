@@ -7,7 +7,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
 
 import { captureFeishuFocus } from './feishu-capture.js'
 import { frontmostApp, parseFeishuFocus } from './presence.js'
@@ -55,8 +55,14 @@ const focusSchema = {
   },
 } as const
 
-export function registerPresenceTools(ctx: Context): void {
-  ctx.tools.register(
+export function registerPresenceTools(ctx: Context): string[] {
+  const names: string[] = []
+  const register = (tool: ToolDefinition): void => {
+    names.push(tool.name)
+    ctx.tools.register(tool)
+  }
+
+  register(
     defineTool({
       name: 'work_frontmost_app',
       description:
@@ -92,7 +98,7 @@ export function registerPresenceTools(ctx: Context): void {
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_feishu_focus',
       description:
@@ -150,7 +156,7 @@ export function registerPresenceTools(ctx: Context): void {
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_screen_text',
       description:
@@ -200,7 +206,7 @@ export function registerPresenceTools(ctx: Context): void {
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'work_feishu_screen',
       description:
@@ -265,4 +271,5 @@ export function registerPresenceTools(ctx: Context): void {
       },
     }),
   )
+  return names
 }

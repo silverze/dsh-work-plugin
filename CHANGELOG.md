@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-29
 
 ### Added
 
@@ -18,6 +18,17 @@ All notable changes to this project are documented here. The format follows
   longer mixes English preset ids.
 
 ### Fixed
+
+- **DSH 0.4 compatibility.** Raised the supported window to
+  `engines.dsh >=0.4.0-rc.1 <0.5.0-0`, peer ranges to the 0.4 line
+  (`@deepseek-ai/*` 0.4.0/0.4.1 pre-release segments, `@deepseek-ai/cordis ~4.3.0`), client
+  peers to React 19, and the Node requirement to `^24.22.3 || >=26.13.1`
+  (including CI). Host tool registration now records the names it registers
+  with `ctx.tools.register` because `ToolsService.definitions()` was removed
+  in 0.4; the opt-in smoke markers keep their previous format and list only the
+  tool names registered by each host. The `work`
+  preset drops the removed workflow/Ralph rows and delegates through the
+  native subagent tools.
 
 - **截图附件.** Screenshot commands reported "conversation service
   unavailable": the client captured `ctx.get('conversation')` once at boot,

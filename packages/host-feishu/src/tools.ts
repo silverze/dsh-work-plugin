@@ -6,7 +6,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
 
 import type { FeishuHttpClient } from './feishu-client.js'
 import { FeishuError } from './errors.js'
@@ -101,9 +101,15 @@ function preview(tool: string, request: Record<string, unknown>): string {
   return `Dry run for ${tool} — nothing was sent:\n${JSON.stringify(request, null, 2)}`
 }
 
-export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): void {
+export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): string[] {
+  const names: string[] = []
+  const register = (tool: ToolDefinition): void => {
+    names.push(tool.name)
+    ctx.tools.register(tool)
+  }
 
-  ctx.tools.register(
+
+  register(
     defineTool({
       name: 'feishu_wiki_get',
       description: 'Resolve a Feishu wiki node token to its underlying docx/sheet object. Read-only.',
@@ -130,7 +136,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_whoami',
       description: 'Return the connected Feishu user and tenant identity. Read-only.',
@@ -162,7 +168,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_doc_read',
       description:
@@ -205,7 +211,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_doc_create',
       description:
@@ -255,7 +261,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_doc_append',
       description:
@@ -310,7 +316,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_sheet_read',
       description:
@@ -367,7 +373,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_sheet_write',
       description:
@@ -422,7 +428,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_sheet_append',
       description:
@@ -477,7 +483,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_drive_upload',
       description:
@@ -529,7 +535,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_im_send',
       description:
@@ -600,7 +606,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_im_history',
       description:
@@ -695,7 +701,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_api',
       description:
@@ -762,7 +768,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_task_create',
       description:
@@ -814,7 +820,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_task_complete',
       description:
@@ -841,7 +847,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_task_list_mine',
       description:
@@ -909,7 +915,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_minutes_get',
       description:
@@ -947,7 +953,7 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
     }),
   )
 
-  ctx.tools.register(
+  register(
     defineTool({
       name: 'feishu_calendar_agenda',
       description:
@@ -1020,4 +1026,5 @@ export function registerFeishuTools(ctx: Context, client: FeishuHttpClient): voi
       },
     }),
   )
+  return names
 }
